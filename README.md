@@ -117,7 +117,7 @@ GitHub Pages workflow 可从 Actions Variables 或 Secrets 读取：
 项目已提供 `/api/transit/plan` Sites 服务端代理和混合交通展示：后端逐段调用高德路径规划 2.0，前端展示地铁/公交线路名、上下车站、途经站、运营时间、预计票价、步行接驳，并在地图上按交通方式分色绘制真实坐标线。
 
 - Sites 运行时配置 `AMAP_WEB_SERVICE_KEY`（高德“Web 服务 API”Key，不能使用前端 JS API Key）。
-- GitHub Pages 在 Actions Variable 中配置 `VITE_TRANSPORT_API_URL`，指向已部署 Sites 的 `/api/transit/plan`。
+- GitHub Pages 在 Actions Variable 中配置 `VITE_API_BASE_URL`，指向已部署 Sites 的站点根地址；同时将 `VITE_TRANSPORT_API_URL` 指向该站点的 `/api/transit/plan`。GitHub Pages 只托管静态文件，不能直接运行本仓库的 AI 后端。
 - Sites 同域访问会自动使用 `/api/transit/plan`；本地和 GitHub Pages 未配置代理时安全降级为规则估算。
 - “动态路线查询”会根据当前日期、时间和换乘策略重新算路，但不代表公交车辆 GPS、地铁列车位置或精确到站倒计时；车辆级实时能力需接入运营方授权数据源。
 
