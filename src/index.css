@@ -3,8 +3,17 @@
 @tailwind utilities;
 
 :root {
-  color: #12222a;
-  background: #f3f8f6;
+  --color-ink: 21 47 45;
+  --color-river: 15 111 102;
+  --color-jade: 67 158 116;
+  --color-tower: 196 79 55;
+  --color-mist: 243 242 234;
+  --color-night: 8 30 29;
+  --color-paper: 255 251 241;
+  --color-white: 255 253 248;
+  --color-gold: 196 149 63;
+  color: rgb(var(--color-ink));
+  background: rgb(var(--color-mist));
   --qingke-song: "FZQKBYSJW--GB1-0", "方正清刻本悦宋简体", "FZQingKeBenYueSongS-R-GB", "FZQingKeBenYueSong", "清刻本悦宋", "STSong", "Songti SC", "Noto Serif SC", serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -25,27 +34,33 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 8% 4%, rgba(47, 185, 142, 0.2), transparent 34%),
-    radial-gradient(circle at 96% 12%, rgba(211, 82, 54, 0.14), transparent 30%),
-    linear-gradient(135deg, #f7fbf9 0%, #edf6f2 50%, #f7f4ec 100%);
+    radial-gradient(circle at 8% 4%, rgb(var(--color-jade) / 0.18), transparent 34%),
+    radial-gradient(circle at 96% 12%, rgb(var(--color-tower) / 0.12), transparent 30%),
+    linear-gradient(135deg, #f8f7f0 0%, rgb(var(--color-mist)) 52%, #eee9dd 100%);
+  color: rgb(var(--color-ink));
+}
+
+::selection {
+  background: rgb(var(--color-jade) / .28);
+  color: rgb(var(--color-night));
 }
 
 .journal-cover {
-  background: linear-gradient(120deg, rgba(12, 49, 48, .96), rgba(14, 107, 114, .82)),
-    radial-gradient(circle at 85% 15%, rgba(231, 91, 61, .5), transparent 30%);
-  box-shadow: 0 30px 80px rgba(18, 34, 42, .2);
+  background: linear-gradient(120deg, rgb(var(--color-night) / .97), rgb(var(--color-river) / .84)),
+    radial-gradient(circle at 85% 15%, rgb(var(--color-tower) / .48), transparent 30%);
+  box-shadow: 0 30px 80px rgb(var(--color-ink) / .2);
 }
 
 .brand-mark {
-  background: linear-gradient(145deg, #102a32 0%, #0e6b72 100%);
+  background: linear-gradient(145deg, rgb(var(--color-night)) 0%, rgb(var(--color-river)) 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
 }
 
 
 .paper-card {
-  border: 1px solid rgba(18, 34, 42, .08);
-  background: #fffdf7;
-  box-shadow: 0 16px 45px rgba(18, 34, 42, .08);
+  border: 1px solid rgb(var(--color-ink) / .08);
+  background: rgb(var(--color-paper));
+  box-shadow: 0 16px 45px rgb(var(--color-ink) / .08);
 }
 
 .journal-handwriting {
@@ -55,27 +70,27 @@ body {
 
 .journal-map {
   background:
-    radial-gradient(circle at 18% 14%, rgba(47, 185, 142, .22), transparent 28%),
+    radial-gradient(circle at 18% 14%, rgb(var(--color-jade) / .22), transparent 28%),
     radial-gradient(circle at 84% 20%, rgba(231, 91, 61, .16), transparent 30%),
     linear-gradient(135deg, #fffdf7 0%, #effaf4 56%, #f8f1df 100%);
 }
 
 .journal-notebook-lines {
   background-color: #fffdf5;
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(14, 107, 114, .16) 32px);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(var(--color-river) / .16) 32px);
   background-position: 0 16px;
 }
 
 .journal-a4-page {
   aspect-ratio: 210 / 297;
   background-color: #fffdf7;
-  background-image: linear-gradient(90deg, rgba(211,82,54,.1) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, rgb(var(--color-tower) / .1) 1px, transparent 1px);
   background-position: 28px 0;
 }
 
 .itinerary-paper {
   background-color: #fffdf6;
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, rgba(14, 107, 114, .13) 36px);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, rgb(var(--color-river) / .13) 36px);
   background-position: 0 16px;
 }
 
@@ -84,7 +99,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 92% 5%, rgba(47, 185, 142, .12), transparent 23%);
+  background: radial-gradient(circle at 92% 5%, rgb(var(--color-jade) / .12), transparent 23%);
 }
 
 .confetti-piece {
@@ -132,11 +147,11 @@ body {
   place-items: center;
   border: 3px solid white;
   border-radius: 999px;
-  background: #0e6b72;
+  background: rgb(var(--color-river));
   color: white;
   font-size: 12px;
   font-weight: 900;
-  box-shadow: 0 8px 20px rgba(18,34,42,.24);
+  box-shadow: 0 8px 20px rgb(var(--color-ink) / .24);
 }
 
 .journal-map-note {
@@ -146,19 +161,19 @@ body {
   width: 184px;
   min-height: 78px;
   overflow: hidden;
-  border: 1px solid rgba(18,34,42,.1);
+  border: 1px solid rgb(var(--color-ink) / .1);
   border-radius: 12px;
   background: rgba(255,253,245,.96);
-  color: #12222a;
+  color: rgb(var(--color-ink));
   text-align: left;
-  box-shadow: 0 12px 28px rgba(18,34,42,.16);
+  box-shadow: 0 12px 28px rgb(var(--color-ink) / .16);
   backdrop-filter: blur(10px);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .journal-map-pin-right .journal-map-note { left: 42px; }
 .journal-map-pin-left .journal-map-note { right: 42px; }
-.journal-map-pin:hover .journal-map-note { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(18,34,42,.22); }
+.journal-map-pin:hover .journal-map-note { transform: translateY(-3px); box-shadow: 0 16px 34px rgb(var(--color-ink) / .22); }
 .journal-map-note img { width: 64px; min-height: 78px; object-fit: cover; }
 .journal-map-note-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 9px 10px; }
 .journal-map-note-copy strong { overflow: hidden; font-size: 12px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
@@ -166,7 +181,7 @@ body {
   display: -webkit-box;
   margin-top: 4px;
   overflow: hidden;
-  color: rgba(18,34,42,.68);
+  color: rgb(var(--color-ink) / .68);
   font-family: "STKaiti", "KaiTi", "华文楷体", cursive;
   font-size: 13px;
   font-style: normal;
@@ -182,10 +197,10 @@ body {
   place-items: center;
   border: 3px solid white;
   border-radius: 999px;
-  background: #d35236;
+  background: rgb(var(--color-tower));
   color: white;
   font-weight: 900;
-  box-shadow: 0 6px 16px rgba(18, 34, 42, .25);
+  box-shadow: 0 6px 16px rgb(var(--color-ink) / .25);
 }
 
 .amap-smart-marker {
@@ -195,11 +210,11 @@ body {
   place-items: center;
   border: 0;
   border-radius: 999px;
-  background: var(--marker, #0e6b72);
+  background: var(--marker, rgb(var(--color-river)));
   color: #fff;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(18, 34, 42, .24), 0 0 0 4px rgba(255, 255, 255, .92);
+  box-shadow: 0 10px 24px rgb(var(--color-ink) / .24), 0 0 0 4px rgba(255, 255, 255, .92);
 }
 
 .amap-smart-marker span {
@@ -213,7 +228,7 @@ body {
 .amap-smart-marker.is-selected,
 .amap-smart-marker[aria-current="location"] {
   transform: scale(1.18);
-  box-shadow: 0 12px 28px rgba(18, 34, 42, .3), 0 0 0 5px #fff, 0 0 0 9px rgba(211, 82, 54, .48);
+  box-shadow: 0 12px 28px rgb(var(--color-ink) / .3), 0 0 0 5px #fff, 0 0 0 9px rgb(var(--color-tower) / .48);
 }
 
 .amap-marker-label {
@@ -229,8 +244,8 @@ body {
   border: 1px solid rgba(255,255,255,.82);
   border-radius: 16px;
   background: rgba(255,253,247,.93);
-  color: #12222a;
-  box-shadow: 0 14px 34px rgba(18,34,42,.2);
+  color: rgb(var(--color-ink));
+  box-shadow: 0 14px 34px rgb(var(--color-ink) / .2);
   backdrop-filter: blur(14px);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
@@ -238,8 +253,8 @@ body {
 .amap-journal-card:hover,
 .amap-journal-card.is-selected {
   transform: translateY(-4px) scale(1.03);
-  border-color: rgba(211,82,54,.7);
-  box-shadow: 0 20px 44px rgba(18,34,42,.28), 0 0 0 4px rgba(211,82,54,.12);
+  border-color: rgb(var(--color-tower) / .7);
+  box-shadow: 0 20px 44px rgb(var(--color-ink) / .28), 0 0 0 4px rgb(var(--color-tower) / .12);
 }
 
 .amap-journal-card > img,
@@ -253,8 +268,8 @@ body {
 .amap-journal-card-empty {
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(14,107,114,.18), rgba(47,185,142,.08));
-  color: #0e6b72;
+  background: linear-gradient(145deg, rgb(var(--color-river) / .18), rgb(var(--color-jade) / .08));
+  color: rgb(var(--color-river));
   font-family: "STKaiti", "KaiTi", serif;
   font-size: 22px;
   font-weight: 900;
@@ -279,7 +294,7 @@ body {
   display: -webkit-box;
   margin-top: 4px;
   overflow: hidden;
-  color: rgba(18,34,42,.66);
+  color: rgb(var(--color-ink) / .66);
   font-family: "STKaiti", "KaiTi", serif;
   font-size: 12px;
   font-style: normal;
@@ -290,7 +305,7 @@ body {
 
 .amap-journal-card-copy small {
   margin-top: auto;
-  color: #d35236;
+  color: rgb(var(--color-tower));
   font-size: 9px;
   font-weight: 900;
 }
@@ -312,20 +327,20 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, .92);
   padding: 4px 10px;
-  color: #12222a;
+  color: rgb(var(--color-ink));
   font-size: 12px;
   font-weight: 900;
   line-height: 1.2;
-  box-shadow: 0 8px 18px rgba(18, 34, 42, .14);
+  box-shadow: 0 8px 18px rgb(var(--color-ink) / .14);
   white-space: nowrap;
 }
 
 .map-workspace { width: calc(100vw - 3rem); margin-left: calc((min(100vw - 3rem, 1280px) - 100%) / -2); }
-.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(14,107,114,.35) transparent; }
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--color-river) / .35) transparent; }
 
 .workspace-tab-shell {
   background:
-    radial-gradient(circle at 50% 12%, rgba(47, 185, 142, .2), transparent 34%),
+    radial-gradient(circle at 50% 12%, rgb(var(--color-jade) / .2), transparent 34%),
     linear-gradient(180deg, rgba(11, 34, 42, .92), rgba(8, 28, 36, .86));
   box-shadow: inset -1px 0 rgba(255, 255, 255, .09), inset 0 1px rgba(255, 255, 255, .08);
   backdrop-filter: blur(24px) saturate(145%);
@@ -339,8 +354,8 @@ body {
   isolation: isolate;
   border-left: 1px solid rgba(255,255,255,.7);
   background:
-    radial-gradient(circle at 92% 5%, rgba(47,185,142,.2), transparent 30%),
-    radial-gradient(circle at 4% 92%, rgba(211,82,54,.11), transparent 34%),
+    radial-gradient(circle at 92% 5%, rgb(var(--color-jade) / .2), transparent 30%),
+    radial-gradient(circle at 4% 92%, rgb(var(--color-tower) / .11), transparent 34%),
     linear-gradient(145deg, rgba(255,255,255,.76), rgba(243,249,245,.58));
   box-shadow: inset 1px 0 0 rgba(255,255,255,.8), inset 0 1px 0 rgba(255,255,255,.7);
   backdrop-filter: blur(24px) saturate(1.25);
@@ -354,8 +369,8 @@ body {
   pointer-events: none;
   opacity: .48;
   background-image:
-    linear-gradient(rgba(14,107,114,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14,107,114,.035) 1px, transparent 1px);
+    linear-gradient(rgb(var(--color-river) / .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-river) / .035) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: linear-gradient(to bottom, #000, transparent 78%);
 }
@@ -364,7 +379,7 @@ body {
 .workspace-detail-glass label.rounded-2xl,
 .workspace-detail-glass section:not(.workspace-dark-glass) {
   border-color: rgba(255,255,255,.72) !important;
-  box-shadow: 0 12px 30px rgba(18,34,42,.07), inset 0 1px 0 rgba(255,255,255,.72);
+  box-shadow: 0 12px 30px rgb(var(--color-ink) / .07), inset 0 1px 0 rgba(255,255,255,.72);
   backdrop-filter: blur(14px) saturate(1.12);
 }
 
@@ -376,9 +391,9 @@ body {
 .workspace-dark-glass {
   border: 1px solid rgba(255,255,255,.16);
   background:
-    radial-gradient(circle at 88% 4%, rgba(47,185,142,.22), transparent 32%),
-    linear-gradient(145deg, rgba(18,34,42,.94), rgba(13,53,61,.86));
-  box-shadow: 0 18px 44px rgba(18,34,42,.2), inset 0 1px 0 rgba(255,255,255,.13);
+    radial-gradient(circle at 88% 4%, rgb(var(--color-jade) / .22), transparent 32%),
+    linear-gradient(145deg, rgb(var(--color-ink) / .94), rgba(13,53,61,.86));
+  box-shadow: 0 18px 44px rgb(var(--color-ink) / .2), inset 0 1px 0 rgba(255,255,255,.13);
   backdrop-filter: blur(18px) saturate(1.18);
 }
 
@@ -403,8 +418,8 @@ body {
   border-radius: 1rem;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .07)),
-    rgba(14, 107, 114, .38);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .32), 0 0 0 1px rgba(47, 185, 142, .12);
+    rgb(var(--color-river) / .38);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .32), 0 0 0 1px rgb(var(--color-jade) / .12);
   backdrop-filter: blur(16px) saturate(165%);
   transform: translate3d(calc(var(--tab-index) * 88px), 0, 0);
   transition: transform .46s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
@@ -458,7 +473,7 @@ body {
 
 @media (max-width: 1023px) {
   .map-workspace { width: 100%; margin-left: 0; }
-  .map-workspace aside { border-left: 0; border-top: 1px solid rgba(18,34,42,.1); }
+  .map-workspace aside { border-left: 0; border-top: 1px solid rgb(var(--color-ink) / .1); }
 }
 
 @media (max-width: 640px) {
@@ -479,13 +494,13 @@ button {
 
 .glass {
   border: 1px solid rgba(255, 255, 255, 0.64);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--color-white) / 0.72);
   backdrop-filter: blur(22px);
 }
 
 .dark-glass {
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 24, 32, 0.72);
+  background: rgb(var(--color-night) / 0.78);
   backdrop-filter: blur(20px);
 }
 
@@ -501,7 +516,7 @@ button {
   height: 130px;
   background:
     linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.7) 12%, transparent 24%),
-    linear-gradient(115deg, rgba(14, 107, 114, 0.18), rgba(47, 185, 142, 0.08), rgba(211, 82, 54, 0.12));
+    linear-gradient(115deg, rgb(var(--color-river) / 0.18), rgb(var(--color-jade) / 0.08), rgb(var(--color-tower) / 0.12));
   transform: rotate(-3deg);
   filter: blur(1px);
   pointer-events: none;
@@ -526,10 +541,10 @@ button {
 
 /* Planner — 湖北城市影像档案 */
 :root {
-  --editorial-cream: #f2eee5;
-  --editorial-ink: #10191d;
-  --river-blue: #1c5968;
-  --lacquer-red: #b54732;
+  --editorial-cream: rgb(var(--color-mist));
+  --editorial-ink: rgb(var(--color-night));
+  --river-blue: rgb(var(--color-river));
+  --lacquer-red: rgb(var(--color-tower));
 }
 
 .app-with-floating-header { padding-top: 100px; }

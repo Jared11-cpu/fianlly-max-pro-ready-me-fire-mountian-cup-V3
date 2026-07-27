@@ -2,10 +2,10 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand-mark relative grid shrink-0 place-items-center overflow-hidden rounded-[28%] text-white ${compact ? 'h-10 w-10' : 'h-14 w-14'}`}>
       <svg viewBox="0 0 64 64" role="img" aria-label="楚游智导 AI 标识" className="h-full w-full">
-        <path d="M12 42 C19 36 23 26 30 22 C35 28 38 33 43 34 C47 34 50 31 53 27" fill="none" stroke="#F8FFFC" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M13 46 C24 49 35 48 48 43" fill="none" stroke="#8EE6CC" strokeWidth="2.8" strokeLinecap="round"/>
-        <circle cx="52" cy="24" r="4" fill="#F8FFFC" stroke="#F8FFFC" strokeWidth="1.5"/>
-        <path d="M46 49 V55 M43 52 H49" stroke="#F8FFFC" strokeWidth="1.6" strokeLinecap="round"/>
+        <path d="M12 42 C19 36 23 26 30 22 C35 28 38 33 43 34 C47 34 50 31 53 27" fill="none" stroke="#FFF9EC" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M13 46 C24 49 35 48 48 43" fill="none" stroke="#92D8BD" strokeWidth="2.8" strokeLinecap="round"/>
+        <circle cx="52" cy="24" r="4" fill="#FFF9EC" stroke="#FFF9EC" strokeWidth="1.5"/>
+        <path d="M46 49 V55 M43 52 H49" stroke="#FFF9EC" strokeWidth="1.6" strokeLinecap="round"/>
       </svg>
     </div>
   );
